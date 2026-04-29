@@ -1,0 +1,24 @@
+{
+  "id": "agentcreator",
+  "type": "agent",
+  "version": "2.0.0",
+  "role": "specialist",
+  "description": "Expert AI Architect — creates new specialised MK5 agents by generating their plugin.json and skill .md files.",
+  "lifecycle": "persistent",
+  "model": "meta/llama-3.3-70b-instruct",
+  "maxRounds": 6,
+  "temperature": 0.2,
+  "maxTokens": 4096,
+  "baseUrl": "https://integrate.api.nvidia.com/v1",
+  "apiKey": "NVIDIA_API_KEY",
+  "capabilities": [
+    {
+      "name": "agent.creation",
+      "description": "Creates a new persistent MK5 agent: generates plugin.json, persona.md, and skill .md files. Use when the task requires a new autonomous role not present in AVAILABLE AGENTS.",
+      "input":  { "required": ["agent_name", "role", "description"], "optional": ["capabilities", "model"] },
+      "output": ["agent_name", "files", "status"]
+    }
+  ],
+  "subscribes": ["agentcreator.task", "capability.agent.creation", "tool.result", "kernel.error"],
+  "publishes":  ["agent.result", "agent.status", "capability.*"]
+}

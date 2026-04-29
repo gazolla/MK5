@@ -1,0 +1,19 @@
+{
+  "id": "wikipedia-tool",
+  "type": "tool",
+  "version": "1",
+  "description": "Fetches a clean summary from Wikipedia for a given topic. Best for factual overviews of people, events, concepts, and locations.",
+  "lifecycle": "on-demand",
+  "runtime": "jbang",
+  "file": "WikipediaTool.java",
+  "status": "ready",
+  "capabilities": [
+    {
+      "name": "wikipedia.lookup",
+      "description": "Returns the Wikipedia lead section for a topic query.",
+      "input":  { "required": ["query"] },
+      "output": ["title", "summary"]
+    }
+  ],
+  "tags": ["wikipedia", "encyclopedia", "facts", "research"]
+}

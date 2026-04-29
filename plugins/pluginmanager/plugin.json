@@ -1,0 +1,14 @@
+{
+  "id": "plugin-manager",
+  "type": "plugin",
+  "lifecycle": "persistent",
+  "description": "Central lifecycle manager — boots persistent assets, lazy-spawns on-demand assets, terminates idle processes.",
+  "subscribes": [
+    "plugin.ready",
+    "agent.spawn",
+    "agent.terminate"
+  ],
+  "publishes": [
+    "agent.ready"
+  ]
+}

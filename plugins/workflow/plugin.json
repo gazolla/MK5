@@ -1,0 +1,12 @@
+{
+  "id": "workflow-runner",
+  "type": "plugin",
+  "subscribes": [
+    "workflow.invoke",
+    "tool.result"
+  ],
+  "publishes": [
+    "workflow.result",
+    "workflow.error"
+  ]
+}

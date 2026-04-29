@@ -1,0 +1,13 @@
+{
+  "id": "console-plugin",
+  "type": "plugin",
+  "subscribes": [
+    "chat.response",
+    "chat.prompt",
+    "command.result"
+  ],
+  "publishes": [
+    "chat.prompt",
+    "command.request"
+  ]
+}

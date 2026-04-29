@@ -1,0 +1,22 @@
+{
+  "id": "dashboard",
+  "type": "plugin",
+  "subscribes": [
+    "chat.prompt",
+    "chat.response",
+    "tool.result",
+    "orchestration.request",
+    "orchestration.result",
+    "coder.task",
+    "tester.task",
+    "agent.result",
+    "agent.log",
+    "workflow.invoke",
+    "workflow.result",
+    "workflow.error",
+    "workflow.dag.state",
+    "kernel.error",
+    "plugin.register"
+  ],
+  "publishes": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "datetime-tool",
+  "type": "tool",
+  "version": "1",
+  "description": "Date and time utilities: current time in any IANA timezone, format conversion, timezone conversion, diff between two instants, and adding durations.",
+  "lifecycle": "on-demand",
+  "runtime": "jbang",
+  "file": "DateTimeTool.java",
+  "status": "ready",
+  "capabilities": [
+    {
+      "name": "datetime.query",
+      "description": "Performs date/time operations: now, convert, diff, add. Returns ISO-8601 timestamps or numeric diffs.",
+      "input":  { "required": ["op"], "optional": ["zone", "time", "from", "to", "a", "b", "unit", "amount"] },
+      "output": ["result", "weekday"]
+    }
+  ],
+  "tags": ["datetime", "time", "timezone", "clock"]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "workflow-engine",
+  "type": "agent",
+  "version": "1.0.0",
+  "role": "infrastructure",
+  "description": "DAG workflow executor — resolves task dependencies, dispatches ready tasks in parallel, handles {{Tx.output.field}} bindings and per-task retry policies.",
+  "subscribes": [
+    "workflow.dag",
+    "tool.result",
+    "agent.result",
+    "kernel.error"
+  ],
+  "publishes": [
+    "workflow.dag.result",
+    "workflow.dag.error",
+    "capability.*",
+    "capability.tool.creation.java",
+    "capability.code.testing",
+    "capability.web.search",
+    "capability.agent.creation",
+    "capability.code.refactor",
+    "capability.tool.validate"
+  ],
+  "lifecycle": "persistent"
+}

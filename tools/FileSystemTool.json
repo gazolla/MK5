@@ -1,0 +1,19 @@
+{
+  "id": "filesystem-tool",
+  "type": "tool",
+  "version": "3",
+  "description": "Sandboxed file system operations inside MK5/workspace/ only: list, read, write, append, mkdir, delete, copy, move, info, exists.",
+  "lifecycle": "on-demand",
+  "runtime": "jbang",
+  "file": "FileSystemTool.java",
+  "status": "ready",
+  "capabilities": [
+    {
+      "name": "filesystem.op",
+      "description": "Executes a sandboxed file operation. Only paths inside workspace/ are accessible.",
+      "input":  { "required": ["op", "path"], "optional": ["content", "target"] },
+      "output": ["result"]
+    }
+  ],
+  "tags": ["filesystem", "files", "io", "sandboxed"]
+}

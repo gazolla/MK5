@@ -1,0 +1,34 @@
+{
+  "id": "orchestrator",
+  "type": "agent",
+  "version": "3.0.0",
+  "role": "orchestrator",
+  "description": "Task planner — decomposes requests into DAG workflows, delegates execution to WorkflowEngine, and reports results.",
+  "subscribes": [
+    "orchestration.request",
+    "tool.result",
+    "agent.result",
+    "workflow.dag.result",
+    "workflow.dag.error",
+    "kernel.error"
+  ],
+  "publishes": [
+    "orchestration.result",
+    "capability.*",
+    "workflow.dag",
+    "capability.tool.creation.java",
+    "capability.code.testing",
+    "capability.web.search",
+    "capability.agent.creation",
+    "capability.code.refactor",
+    "agent.spawn"
+  ],
+  "lifecycle": "persistent",
+  "model": "meta/llama-3.3-70b-instruct",
+  "maxRounds": 4,
+  "maxDelegations": 8,
+  "temperature": 0.2,
+  "maxTokens": 4096,
+  "baseUrl": "https://integrate.api.nvidia.com/v1",
+  "apiKey": "NVIDIA_API_KEY"
+}

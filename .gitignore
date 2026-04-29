@@ -1,0 +1,4 @@
+.claude/
+logs/
+.DS_Store
+kernel.sock

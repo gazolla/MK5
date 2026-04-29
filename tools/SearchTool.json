@@ -1,0 +1,19 @@
+{
+  "id": "search-tool",
+  "type": "tool",
+  "version": "2",
+  "description": "Web search via Brave Search API. Returns top 5 results with title, URL, and snippet. Use before BrowserTool to discover relevant pages.",
+  "lifecycle": "on-demand",
+  "runtime": "jbang",
+  "file": "SearchTool.java",
+  "status": "ready",
+  "capabilities": [
+    {
+      "name": "search.query",
+      "description": "Executes a web search and returns a ranked list of results. Raw primitive — use web.search capability for deep research.",
+      "input":  { "required": ["query"] },
+      "output": ["results"]
+    }
+  ],
+  "tags": ["search", "web", "brave", "research"]
+}

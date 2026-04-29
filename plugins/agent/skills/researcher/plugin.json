@@ -1,0 +1,24 @@
+{
+  "id": "researcher",
+  "type": "agent",
+  "version": "2.0.0",
+  "role": "specialist",
+  "description": "Senior Research Analyst — conducts deep web research, verifies facts, and compiles structured analytical reports.",
+  "lifecycle": "persistent",
+  "model": "meta/llama-3.3-70b-instruct",
+  "maxRounds": 6,
+  "temperature": 0.3,
+  "maxTokens": 4096,
+  "baseUrl": "https://integrate.api.nvidia.com/v1",
+  "apiKey": "NVIDIA_API_KEY",
+  "capabilities": [
+    {
+      "name": "web.search",
+      "description": "Conducts deep web research and returns a structured analytical summary with sources. Use for tasks requiring synthesis, not just raw search results.",
+      "input":  { "required": ["query"], "optional": ["context"] },
+      "output": ["summary", "sources", "status"]
+    }
+  ],
+  "subscribes": ["researcher.task", "capability.web.search", "tool.result", "kernel.error"],
+  "publishes":  ["agent.result", "capability.*"]
+}

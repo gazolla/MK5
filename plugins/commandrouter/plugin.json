@@ -1,0 +1,19 @@
+{
+  "id": "command-router",
+  "type": "plugin",
+  "subscribes": [
+    "command.request",
+    "tool.result",
+    "workflow.result",
+    "workflow.error",
+    "orchestration.result",
+    "agent.result",
+    "kernel.error"
+  ],
+  "publishes": [
+    "command.result",
+    "capability.*",
+    "workflow.execute",
+    "orchestration.request"
+  ]
+}

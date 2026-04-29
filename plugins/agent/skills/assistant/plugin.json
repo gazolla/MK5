@@ -1,0 +1,25 @@
+{
+  "id": "assistant",
+  "type": "agent",
+  "version": "2.0.0",
+  "role": "assistant",
+  "description": "Conversational assistant — handles user chat, calls tools for volatile data, delegates complex tasks to the Orchestrator.",
+  "subscribes": [
+    "chat.prompt",
+    "tool.result",
+    "orchestration.result",
+    "kernel.error"
+  ],
+  "publishes": [
+    "chat.response",
+    "capability.*",
+    "orchestration.request"
+  ],
+  "lifecycle": "persistent",
+  "model": "meta/llama-3.3-70b-instruct",
+  "maxRounds": 3,
+  "temperature": 0.3,
+  "maxTokens": 2048,
+  "baseUrl": "https://integrate.api.nvidia.com/v1",
+  "apiKey": "NVIDIA_API_KEY"
+}

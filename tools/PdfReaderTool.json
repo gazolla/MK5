@@ -1,0 +1,19 @@
+{
+  "id": "pdf-reader-tool",
+  "type": "tool",
+  "version": "1",
+  "description": "Extracts text from PDF documents via local file path or HTTP/HTTPS URL. Output truncated to 15,000 chars.",
+  "lifecycle": "on-demand",
+  "runtime": "jbang",
+  "file": "PdfReaderTool.java",
+  "status": "ready",
+  "capabilities": [
+    {
+      "name": "pdf.extract",
+      "description": "Extracts plain text from a PDF given a URL or local file path.",
+      "input":  { "required": ["source"] },
+      "output": ["text"]
+    }
+  ],
+  "tags": ["pdf", "document", "extract", "research"]
+}

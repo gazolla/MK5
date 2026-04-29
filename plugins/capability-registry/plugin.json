@@ -1,0 +1,15 @@
+{
+  "id": "capability-registry",
+  "type": "plugin",
+  "version": "1.0.0",
+  "role": "infrastructure",
+  "description": "Maintains an index of agent capabilities. Loads from disk on boot; updates on plugin.register. Answers capability.query requests.",
+  "subscribes": [
+    "plugin.register",
+    "capability.query"
+  ],
+  "publishes": [
+    "capability.response"
+  ],
+  "lifecycle": "persistent"
+}

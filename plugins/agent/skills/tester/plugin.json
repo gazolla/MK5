@@ -1,0 +1,24 @@
+{
+  "id": "tester",
+  "type": "agent",
+  "version": "2.0.0",
+  "role": "specialist",
+  "description": "QA agent — executes tools, analyses errors (compilation, runtime, dependency), searches for fixes, and returns structured pass/fail results.",
+  "lifecycle": "persistent",
+  "model": "openai/gpt-5.5",
+  "maxRounds": 4,
+  "temperature": 0.1,
+  "maxTokens": 4096,
+  "baseUrl": "https://openrouter.ai/api/v1",
+  "apiKey": "OPENROUTER_API_KEY",
+  "capabilities": [
+    {
+      "name": "code.testing",
+      "description": "Low-level primitive: executes a JBang tool against test_input and returns pass/fail with a fix suggestion. Does NOT create or fix code. Use tool.validate for the full create→test→fix loop.",
+      "input":  { "required": ["tool_name", "source"], "optional": ["test_input"] },
+      "output": ["status", "tool", "output", "error", "errorType", "fix"]
+    }
+  ],
+  "subscribes": ["tester.task", "capability.code.testing", "tool.result", "kernel.error"],
+  "publishes":  ["agent.result", "capability.*"]
+}

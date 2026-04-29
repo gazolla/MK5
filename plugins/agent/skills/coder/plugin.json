@@ -1,0 +1,30 @@
+{
+  "id": "coder",
+  "type": "agent",
+  "version": "2.0.0",
+  "role": "specialist",
+  "description": "Java/JBang tool creator — writes and delivers new tool files (.java + .json) to tools/ on demand.",
+  "lifecycle": "persistent",
+  "model": "openai/gpt-5.5",
+  "maxRounds": 4,
+  "temperature": 0.1,
+  "maxTokens": 4096,
+  "baseUrl": "https://openrouter.ai/api/v1",
+  "apiKey": "OPENROUTER_API_KEY",
+  "capabilities": [
+    {
+      "name": "tool.creation.java",
+      "description": "Low-level primitive: generates .java and .json files for a new JBang tool. Does NOT test or validate. Use tool.validate when you need a working, tested tool.",
+      "input":  { "required": ["tool_name", "description"], "optional": ["api_docs", "example_input", "jbang_deps", "fix_context"] },
+      "output": ["tool_name", "java_file", "json_spec", "status"]
+    },
+    {
+      "name": "code.refactor",
+      "description": "Refactors an existing Java source file according to an instruction. Reads, applies changes, and writes it back. Use when modifying code that already exists.",
+      "input":  { "required": ["file_path"], "optional": ["instruction"] },
+      "output": ["file_path", "status"]
+    }
+  ],
+  "subscribes": ["coder.task", "capability.tool.creation.java", "capability.code.refactor", "tool.result", "kernel.error"],
+  "publishes":  ["agent.result", "agent.status", "capability.*"]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "browser-tool",
+  "type": "tool",
+  "version": "2",
+  "description": "Fetches any webpage and returns clean, LLM-friendly text (title + body). Use after SearchTool when you need the full content of a specific URL.",
+  "lifecycle": "on-demand",
+  "runtime": "jbang",
+  "file": "BrowserTool.java",
+  "status": "ready",
+  "capabilities": [
+    {
+      "name": "browser.fetch",
+      "description": "Fetches a URL and returns clean text content. Private/loopback addresses are blocked. Output truncated at ~12,000 chars.",
+      "input":  { "required": ["url"] },
+      "output": ["url", "title", "content"]
+    }
+  ],
+  "tags": ["browser", "web", "fetch", "research"]
+}

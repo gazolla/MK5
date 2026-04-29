@@ -1,0 +1,15 @@
+{
+  "id": "telegram-plugin",
+  "type": "plugin",
+  "subscribes": [
+    "chat.response",
+    "tool.result",
+    "workflow.result",
+    "workflow.error",
+    "command.result"
+  ],
+  "publishes": [
+    "chat.prompt",
+    "command.request"
+  ]
+}

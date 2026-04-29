@@ -1,0 +1,25 @@
+{
+  "id": "tool-validator",
+  "version": "1.0.0",
+  "role": "infrastructure",
+  "description": "Choreography plugin — autonomously runs the Coder→Tester fix-loop for tool creation. Responds with agent.result so any caller (DAG task, TASK tag) gets a uniform result.",
+  "type": "plugin",
+  "capabilities": [
+    {
+      "name": "tool.validate",
+      "description": "Creates a Java tool via Coder and autonomously runs the Tester fix-loop (up to 3 attempts). Returns ok only when the tool compiles and passes tests.",
+      "input":  { "required": ["tool_name", "description"], "optional": ["api_docs", "jbang_deps", "test_input"] },
+      "output": ["status", "tool_name", "source", "attempts"]
+    }
+  ],
+  "subscribes": [
+    "capability.tool.validate",
+    "agent.result"
+  ],
+  "publishes": [
+    "agent.result",
+    "capability.tool.creation.java",
+    "capability.code.testing"
+  ],
+  "lifecycle": "persistent"
+}
